@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>کاتالوگ واتساپ | Güzellik Dünyası</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Tahoma, sans-serif; background: #fbf6ea; color: #16221d; margin: 0; padding: 12px; }
+    .hero-card { background: #07261c; border: 2px solid #d8b25c; border-radius: 16px; overflow: hidden; margin-bottom: 12px; text-align: center; }
+    .hero-card img { width: 100%; max-height: 440px; object-fit: contain; display: block; margin: 0 auto; background: #07261c; }
+    .hero-fallback { padding: 24px 16px; color: #f1d289; display: none; }
+    .hero-fallback h1 { margin: 0 0 6px; font-size: 24px; }
+    .hero-bar { padding: 10px; background: #0e3d2d; border-top: 1px solid #d8b25c; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .btn-wa-top { padding: 9px 16px; border: none; border-radius: 8px; background: #1fa855; color: #fff; font-size: 13px; font-weight: bold; cursor: pointer; }
+    .cats { margin-bottom: 12px; text-align: center; }
+    .cats button { margin: 3px; padding: 7px 11px; border: 1px solid #0e3d2d; background: #fff; color: #0e3d2d; border-radius: 8px; cursor: pointer; font-size: 12px; }
+    .cats button.active { background: #0e3d2d; color: #f1d289; }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .item {
+      background: #fff;
+      border: 1.5px solid #d8b25c;
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      justify-content: space-between;
+    }
+    .thumb {
+      width: 100%;
+      height: 125px;
+      border-radius: 8px;
+      background: #0e3d2d;
+      color: #f1d289;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      overflow: hidden;
+      margin-bottom: 8px;
+      padding: 6px;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .title { font-size: 13px; font-weight: bold; color: #0e3d2d; margin-bottom: 4px; min-height: 34px; }
+    .cat-name { font-size: 11px; color: #55665e; margin-bottom: 4px; }
+    .price { font-size: 14px; font-weight: bold; color: #0e3d2d; margin-bottom: 8px; }
+    .btn-wa { width: 100%; padding: 8px 6px; border: none; background: #1fa855; color: #fff; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="hero-card">
+    <img id="logoImg" src="59097.jpg" alt="Güzellik Dünyası" onerror="showLogoFallback()" />
+    <div id="logoFallback" class="hero-fallback">
+      <h1>Güzellik Dünyası</h1>
+      <div>کاتالوگ محصولات و لیست قیمت • WhatsApp: +90 542 845 92 06</div>
+    </div>
+    <div class="hero-bar">
+      <button class="btn-wa-top" onclick="openDirectWa()">ارتباط مستقیم در واتساپ</button>
+    </div>
+  </div>
+
+  <div class="cats" id="cats"></div>
+  <div class="catalog-grid" id="list"></div>
+
+  <script>
+    var waPhone = "905428459206";
+    var items = [
+      ["p1", "212 Men NYC", "عطر و بادی‌اسپلش", 1450, ""],
+      ["p2", "Creed Aventus", "عطر و بادی‌اسپلش", 650, ""],
+      ["p3", "Lancôme Idôle", "عطر و بادی‌اسپلش", 650, ""],
+      ["p4", "YSL Black Opium", "عطر و بادی‌اسپلش", 650, ""],
+      ["p5", "Dior J'adore", "عطر و بادی‌اسپلش", 650, ""],
+      ["p6", "Gucci Flora", "عطر و بادی‌اسپلش", 650, ""],
+      ["p7", "VS Bare Vanilla", "عطر و بادی‌اسپلش", 169, ""],
+      ["p8", "Sol de Janeiro 71", "عطر و بادی‌اسپلش", 269, ""],
+      ["p9", "NARS Fondöten", "کرم‌پودر و کانسیلر", 369, ""],
+      ["p10", "Estée Lauder Double Wear", "کرم‌پودر و کانسیلر", 329, ""],
+      ["p11", "Rare Beauty Fondöten", "کرم‌پودر و کانسیلر", 329, ""],
+      ["p12", "Tarte Shape Tape", "کرم‌پودر و کانسیلر", 239, ""],
+      ["p13", "Dior Far Paleti", "سایه، رژگونه و پودر", 589, ""],
+      ["p14", "Huda Beauty Far Paleti", "سایه، رژگونه و پودر", 589, ""],
+      ["p15", "Charlotte Tilbury Allık", "سایه، رژگونه و پودر", 529, ""],
+      ["p16", "Rare Beauty Liquid Blush", "سایه، رژگونه و پودر", 239, ""],
+      ["p17", "Fenty Beauty Pudra", "سایه، رژگونه و پودر", 649, ""],
+      ["p18", "L'Oréal Telescopic", "ریمل، خط چشم و مداد", 229, ""],
+      ["p19", "NYX Epic Ink Liner", "ریمل، خط چشم و مداد", 229, ""],
+      ["p20", "Huda Beauty Dudak Kalemi", "ریمل، خط چشم و مداد", 229, ""],
+      ["p21", "Pixi Yüz Serumu", "مراقبت پوست", 245, ""],
+      ["p22", "Bioderma Güneş Kremi", "مراقبت پوست", 345, ""],
+      ["p23", "Clinique Nemlendirici", "مراقبت پوست", 400, ""],
+      ["p24", "YSL / Dior Çanta", "کیف، براش و اکسسوری", 550, ""],
+      ["p25", "VS Makyaj Çantası", "کیف، براش و اکسسوری", 649, ""],
+      ["p26", "Rose Sünger & Fırça Seti", "کیف، براش و اکسسوری", 169, ""]
+    ];
+
+    var cats = ["همه", "عطر و بادی‌اسپلش", "کرم‌پودر و کانسیلر", "سایه، رژگونه و پودر", "ریمل، خط چشم و مداد", "مراقبت پوست", "کیف، براش و اکسسوری"];
+    var currentIndex = 0;
+
+    function showLogoFallback() {
+      document.getElementById("logoImg").style.display = "none";
+      document.getElementById("logoFallback").style.display = "block";
+    }
+
+    function renderCats() {
+      var catHtml = "";
+      for (var i = 0; i < cats.length; i++) {
+        var cls = (i === currentIndex) ? "active" : "";
+        catHtml += '<button class="' + cls + '" onclick="showCat(' + i + ')">' + cats[i] + '</button>';
+      }
+      document.getElementById("cats").innerHTML = catHtml;
+    }
+
+    function showCat(idx) {
+      currentIndex = idx;
+      renderCats();
+      var selected = cats[idx];
+      var out = "";
+      for (var i = 0; i < items.length; i++) {
+        var p = items[i];
+        if (selected === "همه" || p[2] === selected) {
+          var imgHtml = p[4]
+            ? '<img src="' + p[4] + '" alt="' + p[1] + '" />'
+            : '<span>Güzellik<br>Dünyası</span>';
+          out +=
+            '<div class="item">' +
+              '<div>' +
+                '<div class="thumb">' + imgHtml + '</div>' +
+                '<div class="title">' + p[1] + '</div>' +
+                '<div class="cat-name">' + p[2] + '</div>' +
+                '<div class="price">' + p[3] + ' TL</div>' +
+              '</div>' +
+              '<button class="btn-wa" onclick="orderWa(' + i + ')">سفارش واتساپ</button>' +
+            '</div>';
+        }
+      }
+      document.getElementById("list").innerHTML = out;
+    }
+
+    function openDirectWa() {
+      var text = encodeURIComponent("سلام، درباره محصولات کاتالوگ Güzellik Dünyası سوال داشتم.");
+      window.open("https://wa.me/" + waPhone + "?text=" + text, "_blank");
+    }
+
+    function orderWa(idx) {
+      var p = items[idx];
+      var text = "سلام، سفارش این محصول از کاتالوگ Güzellik Dünyası:\n" +
+        "نام: " + p[1] + "\n" +
+        "دسته: " + p[2] + "\n" +
+        "قیمت: " + p[3] + " TL";
+      window.open("https://wa.me/" + waPhone + "?text=" + encodeURIComponent(text), "_blank");
+    }
+
+    showCat(0);
+  </script>
+</body>
+</html>
